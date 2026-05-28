@@ -1,2 +1,203 @@
 # RNAF-CDA
 Source code and datasets for RNAF-CDA: a node-adaptive robust fusion framework for circRNA-disease association prediction.
+# RNAF-CDA
+
+RNAF-CDA is a robust node-adaptive fusion framework for predicting circRNA–disease associations. The framework integrates multi-source circRNA and disease similarity networks, reliable negative sampling, global/local graph inference, confidence-adaptive fusion, dynamic-rank matrix completion, and similarity-based propagation smoothing.
+
+## Overview
+
+RNAF-CDA is designed for circRNA–disease association prediction under sparse known association data. Given a circRNA–disease association matrix, the model generates prediction scores for candidate circRNA–disease pairs and evaluates the results using 5-fold cross-validation.
+
+The main modules include:
+
+- Adaptive multi-source similarity fusion for circRNAs and diseases
+- Similarity-constrained reliable negative sampling
+- Global and local graph inference
+- Confidence-adaptive fusion
+- Dynamic-rank matrix completion
+- Similarity-based propagation smoothing
+
+## Repository structure
+
+```text
+RNAF-CDA/
+├── ASKF.py                    # Adaptive similarity fusion module
+├── DGI.py                     # Manifold-regularized heterogeneous graph inference
+├── Global_similarity.py       # Global similarity calculation
+├── Local_similarity.py        # Local KNN-based similarity normalization
+├── known.py                   # Safe 5-fold data generation and negative sampling
+├── RNAFCDA.py                 # Main prediction and evaluation script
+├── run_ablation.py            # Script for running ablation experiments
+├── data/
+│   └── CircR2Disease/
+│       ├── association1.txt
+│       ├── circFuncSimilarity1.txt
+│       ├── disease semantic similarity.txt
+│       └── circSeqSimilarity.txt        # optional
+└── Output/                    # Generated results
+```
+
+## Requirements
+
+The code was developed in Python. The following packages are required:
+
+```bash
+pip install numpy pandas scipy scikit-learn
+```
+
+Optional:
+
+```bash
+pip install torch
+```
+
+`torch` is only used for random seed control if it is available.
+
+## Data preparation
+
+For each dataset, place the required files in:
+
+```text
+data/<DATASET_NAME>/
+```
+
+For example:
+
+```text
+data/CircR2Disease/
+├── association1.txt
+├── circFuncSimilarity1.txt
+├── disease semantic similarity.txt
+└── circSeqSimilarity.txt
+```
+
+### Input files
+
+| File | Description |
+|---|---|
+| `association1.txt` | Binary circRNA–disease association matrix. Rows represent circRNAs and columns represent diseases. A value of 1 indicates a known association, and 0 indicates an unknown pair. |
+| `circFuncSimilarity1.txt` | circRNA functional similarity matrix. |
+| `disease semantic similarity.txt` | Disease semantic similarity matrix. |
+| `circSeqSimilarity.txt` | Optional circRNA sequence similarity matrix. It is used only when `USE_BERT=True`. |
+
+## Usage
+
+### 1. Set the dataset name
+
+In both `known.py` and `RNAFCDA.py`, set:
+
+```python
+DATASET_NAME = "CircR2Disease"
+```
+
+To run another dataset, replace `CircR2Disease` with the target dataset folder name.
+
+### 2. Generate safe 5-fold cross-validation data
+
+Run:
+
+```bash
+python known.py
+```
+
+This script performs 5-fold splitting, reconstructs fold-specific similarity matrices using only training associations, selects training negative samples, and saves the generated fold files under `Output/`.
+
+### 3. Run RNAF-CDA prediction and evaluation
+
+After running `known.py`, run:
+
+```bash
+python RNAFCDA.py
+```
+
+The script reads the generated fold files, calculates prediction scores, evaluates AUC, AUPR, Accuracy, Recall, Precision, and F1-score, and saves the results.
+
+## Output files
+
+The output files are saved in the `Output/` directory.
+
+Typical output files include:
+
+```text
+Output/
+├── CircR2Disease_full_5_fold_cv_safe/
+│   ├── fold_1/
+│   │   ├── association_train.txt
+│   │   ├── circRNA_SMF-D1.txt
+│   │   ├── disease_SMF-D1.txt
+│   │   ├── known-D1.txt
+│   │   ├── unknown-D1.txt
+│   │   ├── test-known-D1.txt
+│   │   └── test-unknown-D1.txt
+│   └── cv_summary.txt
+├── CircR2Disease_full_safe_5cv_fold_metrics.csv
+├── CircR2Disease_full_safe_5cv_summary.csv
+└── explain_full/
+```
+
+The final cross-validation summary is saved as:
+
+```text
+Output/<DATASET_NAME>_<ABLATION_MODE>_safe_5cv_summary.csv
+```
+
+## Ablation experiments
+
+Ablation experiments can be controlled using the environment variable `ABLATION_MODE`.
+
+Available modes:
+
+| Mode | Description |
+|---|---|
+| `full` | Complete RNAF-CDA model |
+| `wo_askf` | Without adaptive similarity fusion |
+| `wo_rns` | Without reliable negative sampling |
+| `wo_drc` | Without dynamic-rank matrix completion and smoothing |
+| `base` | Base model without ASKF, RNS, and DRC |
+
+### Run one ablation mode
+
+Linux/macOS:
+
+```bash
+ABLATION_MODE=wo_askf python known.py
+ABLATION_MODE=wo_askf python RNAFCDA.py
+```
+
+Windows CMD:
+
+```cmd
+set ABLATION_MODE=wo_askf
+python known.py
+python RNAFCDA.py
+```
+
+### Run all ablation modes
+
+```bash
+python run_ablation.py
+```
+
+## Reproducibility notes
+
+- Five-fold cross-validation is performed with fixed random seeds.
+- Fold-specific similarity matrices are reconstructed using only training associations.
+- Reliable negative sampling is used only for training negative sample selection.
+- Test negative samples are randomly selected from unknown pairs and are not filtered by reliable negative sampling.
+- The classification threshold is selected using training samples and then applied to the held-out test samples.
+
+## Citation
+
+If you use this code, please cite:
+
+```text
+RNAF-CDA: A Robust Node-Adaptive Fusion Framework for circRNA–Disease Association Prediction.
+```
+
+## License
+
+This project is released under the MIT License.
+
+## Contact
+
+For questions or issues, please open an issue in this repository.
