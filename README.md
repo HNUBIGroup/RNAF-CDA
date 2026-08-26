@@ -55,20 +55,74 @@ pip install torch
 
 ## Data preparation
 
-For each dataset, place the required files in:
+## Data availability and preparation
 
-```text
-data/<DATASET_NAME>/
+All processed input files required to reproduce the experiments on the four benchmark datasets—CircR2Disease, CircRNADisease, Circ2Disease, and CircR2Disease2—are provided in [`data.zip`](./data.zip) in this repository. No additional dataset collection or preprocessing is required.
+
+After cloning or downloading the repository, extract `data.zip` into the repository root.
+
+Windows PowerShell:
+
+```powershell
+Expand-Archive -Path .\data.zip -DestinationPath . -Force
 ```
 
-For example:
+Linux/macOS:
+
+```bash
+unzip data.zip -d .
+```
+
+After extraction, the expected directory structure is:
 
 ```text
-data/CircR2Disease/
-├── association1.txt
-├── circFuncSimilarity1.txt
-├── disease semantic similarity.txt
-└── circSeqSimilarity.txt
+NAF-CDA/
+├── data/
+│   ├── CircR2Disease/
+│   │   ├── association1.txt
+│   │   ├── circFuncSimilarity1.txt
+│   │   ├── disease semantic similarity.txt
+│   │   └── circSeqSimilarity.txt
+│   ├── CircRNADisease/
+│   │   ├── association1.txt
+│   │   ├── circFuncSimilarity1.txt
+│   │   ├── disease semantic similarity.txt
+│   │   └── circSeqSimilarity.txt
+│   ├── Circ2Disease/
+│   │   ├── association1.txt
+│   │   ├── circFuncSimilarity1.txt
+│   │   ├── disease semantic similarity.txt
+│   │   └── circSeqSimilarity.txt
+│   └── CircR2Disease2/
+│       ├── association1.txt
+│       ├── circFuncSimilarity1.txt
+│       ├── disease semantic similarity.txt
+│       └── circSeqSimilarity.txt
+└── Output/
+```
+
+### Input-file descriptions
+
+| File                              | Description                                                                                                                                                                                                                      |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `association1.txt`                | Binary circRNA–disease association matrix. Rows represent circRNAs and columns represent diseases. A value of 1 denotes a validated association, whereas 0 denotes an unknown pair rather than a confirmed negative association. |
+| `circFuncSimilarity1.txt`         | CircRNA functional similarity matrix.                                                                                                                                                                                            |
+| `disease semantic similarity.txt` | Disease semantic similarity matrix.                                                                                                                                                                                              |
+| `circSeqSimilarity.txt`           | Optional circRNA sequence similarity matrix used only when `USE_BERT=True`.                                                                                                                                                      |
+
+### Processed dataset statistics
+
+| Dataset        | circRNAs | Diseases | Validated associations |
+| -------------- | -------: | -------: | ---------------------: |
+| CircR2Disease  |      585 |       88 |                    650 |
+| CircRNADisease |      249 |       60 |                    270 |
+| Circ2Disease   |      298 |       33 |                    310 |
+| CircR2Disease2 |    2,738 |      275 |                  3,515 |
+
+Complete experimental outputs are available from the following external folder:
+
+* [Download complete experimental results](https://pan.quark.cn/s/70aa4f5cf592)
+
 ```
 
 ### Input files
