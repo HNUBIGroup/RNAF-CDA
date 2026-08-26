@@ -1,12 +1,12 @@
-# RNAF-CDA
-Source code and datasets for RNAF-CDA: a node-adaptive robust fusion framework for circRNA-disease association prediction.
-# RNAF-CDA
+# NAF-CDA
+Source code and datasets for NAF-CDA: a node-adaptive robust fusion framework for circRNA-disease association prediction.
+# NAF-CDA
 
-RNAF-CDA is a robust node-adaptive fusion framework for predicting circRNA–disease associations. The framework integrates multi-source circRNA and disease similarity networks, reliable negative sampling, global/local graph inference, confidence-adaptive fusion, dynamic-rank matrix completion, and similarity-based propagation smoothing.
+NAF-CDA is a robust node-adaptive fusion framework for predicting circRNA–disease associations. The framework integrates multi-source circRNA and disease similarity networks, reliable negative sampling, global/local graph inference, confidence-adaptive fusion, dynamic-rank matrix completion, and similarity-based propagation smoothing.
 
 ## Overview
 
-RNAF-CDA is designed for circRNA–disease association prediction under sparse known association data. Given a circRNA–disease association matrix, the model generates prediction scores for candidate circRNA–disease pairs and evaluates the results using 5-fold cross-validation.
+NAF-CDA is designed for circRNA–disease association prediction under sparse known association data. Given a circRNA–disease association matrix, the model generates prediction scores for candidate circRNA–disease pairs and evaluates the results using 5-fold cross-validation.
 
 The main modules include:
 
@@ -20,7 +20,7 @@ The main modules include:
 ## Repository structure
 
 ```text
-RNAF-CDA/
+NAF-CDA/
 ├── ASKF.py                    # Adaptive similarity fusion module
 ├── DGI.py                     # Manifold-regularized heterogeneous graph inference
 ├── Global_similarity.py       # Global similarity calculation
@@ -188,7 +188,7 @@ python known.py
 
 This script performs 5-fold splitting, reconstructs fold-specific similarity matrices using only training associations, selects training negative samples, and saves the generated fold files under `Output/`.
 
-### 3. Run RNAF-CDA prediction and evaluation
+### 3. Run NAF-CDA prediction and evaluation
 
 After running `known.py`, run:
 
@@ -235,7 +235,7 @@ Available modes:
 
 | Mode | Description |
 |---|---|
-| `full` | Complete RNAF-CDA model |
+| `full` | Complete NAF-CDA model |
 | `wo_askf` | Without adaptive similarity fusion |
 | `wo_rns` | Without reliable negative sampling |
 | `wo_drc` | Without dynamic-rank matrix completion and smoothing |
@@ -277,7 +277,7 @@ python run_ablation.py
 If you use this code, please cite:
 
 ```text
-RNAF-CDA: A Robust Node-Adaptive Fusion Framework for circRNA–Disease Association Prediction.
+NAF-CDA: A Robust Node-Adaptive Fusion Framework for circRNA–Disease Association Prediction.
 ```
 
 ## License
