@@ -39,19 +39,51 @@ RNAF-CDA/
 
 ## Requirements
 
-The code was developed in Python. The following packages are required:
+## Requirements
+
+NAF-CDA was developed and evaluated using Python 3.9.13. The exact package versions used to generate the reported results are listed below:
+
+* Python 3.9.13
+* NumPy 1.24.4
+* pandas 1.4.2
+* SciPy 1.9.1
+* scikit-learn 1.6.1
+
+NumPy is used for numerical and matrix computations, pandas is used for tabular data processing, SciPy is used for distance calculations, and scikit-learn is used for five-fold cross-validation and performance evaluation.
+
+The required packages can be installed using:
 
 ```bash
-pip install numpy pandas scipy scikit-learn
+python -m pip install numpy==1.24.4 pandas==1.4.2 scipy==1.9.1 scikit-learn==1.6.1
 ```
 
-Optional:
+The installed environment can be verified using:
 
 ```bash
-pip install torch
+python -c "import sys, numpy, pandas, scipy, sklearn; print('Python:', sys.version.split()[0]); print('NumPy:', numpy.__version__); print('pandas:', pandas.__version__); print('SciPy:', scipy.__version__); print('scikit-learn:', sklearn.__version__)"
 ```
 
-`torch` is only used for random seed control if it is available.
+The expected output is:
+
+```text
+Python: 3.9.13
+NumPy: 1.24.4
+pandas: 1.4.2
+SciPy: 1.9.1
+scikit-learn: 1.6.1
+```
+
+PyTorch is not required for model computation. If PyTorch is already installed, the main script only sets its random seed for consistency; otherwise, NAF-CDA can run normally without it.
+
+### Tested computational environment
+
+All reported NAF-CDA experiments were executed using the following computational environment:
+
+* Operating system: Microsoft Windows, version 10.0.26200
+* CPU: Intel(R) Core(TM) i5-14600KF
+* System memory: 31.85 GB
+* GPU: Not used
+
 
 ## Data preparation
 
