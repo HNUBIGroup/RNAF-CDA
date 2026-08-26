@@ -1,6 +1,4 @@
 # NAF-CDA
-Source code and datasets for NAF-CDA: a node-adaptive robust fusion framework for circRNA-disease association prediction.
-# NAF-CDA
 
 NAF-CDA is a robust node-adaptive fusion framework for predicting circRNA–disease associations. The framework integrates multi-source circRNA and disease similarity networks, reliable negative sampling, global/local graph inference, confidence-adaptive fusion, dynamic-rank matrix completion, and similarity-based propagation smoothing.
 
@@ -36,8 +34,6 @@ NAF-CDA/
 │       └── circSeqSimilarity.txt        # optional
 └── Output/                    # Generated results
 ```
-
-## Requirements
 
 ## Requirements
 
@@ -266,11 +262,15 @@ python run_ablation.py
 
 ## Reproducibility notes
 
-- Five-fold cross-validation is performed with fixed random seeds.
-- Fold-specific similarity matrices are reconstructed using only training associations.
-- Reliable negative sampling is used only for training negative sample selection.
-- Test negative samples are randomly selected from unknown pairs and are not filtered by reliable negative sampling.
-- The classification threshold is selected using training samples and then applied to the held-out test samples.
+- Five-fold cross-validation partitions were generated in `known.py` using a fixed seed of 99.
+- For fold `f` (`f = 1, ..., 5`), the test-negative and training-negative sampling seeds were set to `99 + 1000f + 1` and `99 + 1000f + 2`, respectively.
+- The main prediction and evaluation script used a fixed seed of 2024 for Python and NumPy, and for PyTorch when it was available.
+- The generated fold assignments and sampled pairs were saved under `Output/` and reused in subsequent evaluations.
+- All association-dependent similarity matrices and fused networks were reconstructed independently within each fold using only the training associations.
+- Association-independent functional, semantic, and sequence-similarity inputs remained fixed within each dataset snapshot.
+- Reliable negative sampling was used only for training-negative selection and threshold determination.
+- Test negatives were randomly selected from unknown pairs without reliable-negative-sampling filtering.
+- Classification thresholds were determined from training samples and then applied directly to held-out test samples.
 
 ## Citation
 
