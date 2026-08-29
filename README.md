@@ -143,8 +143,8 @@ NAF-CDA/
 | Dataset        | circRNAs | Diseases | Validated associations |
 | -------------- | -------: | -------: | ---------------------: |
 | CircR2Disease  |      585 |       88 |                    650 |
-| CircRNADisease |      298 |       33 |                    270 |
-| Circ2Disease   |      249 |       59 |                    310 |
+| CircRNADisease |      298 |       33 |                    310 |
+| Circ2Disease   |      249 |       59 |                    270 |
 | CircR2Disease2 |    2,738 |      275 |                  3,515 |
 
 Complete experimental outputs are available from the following external folder:
