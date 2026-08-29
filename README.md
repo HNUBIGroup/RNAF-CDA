@@ -20,7 +20,6 @@ The main modules include:
 ```text
 NAF-CDA/
 ├── ASKF.py                    # Adaptive similarity fusion module
-├── DGI.py                     # Manifold-regularized heterogeneous graph inference
 ├── Global_similarity.py       # Global similarity calculation
 ├── Local_similarity.py        # Local KNN-based similarity normalization
 ├── known.py                   # Safe 5-fold data generation and negative sampling
